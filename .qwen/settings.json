@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(npm install)",
+      "Bash(node *)",
+      "Bash(taskkill *)",
+      "Bash(del *)",
+      "Bash(timeout *)",
+      "Bash(dir *)",
+      "Bash(npm start)",
+      "Bash(curl *)",
+      "Bash(findstr *)",
+      "Bash(echo *)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git config *)",
+      "Bash(git rm *)"
+    ]
+  },
+  "$version": 3
+}

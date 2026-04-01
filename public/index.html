@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Театральные Спектакли</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/curtains.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Красные шторы -->
+  <div class="curtains">
+    <div class="curtain curtain-left">
+      <div class="curtain-fringe"></div>
+    </div>
+    <div class="curtain curtain-right">
+      <div class="curtain-fringe"></div>
+    </div>
+  </div>
+  
+  <!-- Основной контент -->
+  <div class="main-content" id="mainContent">
+    <!-- Шапка -->
+    <header class="header">
+      <nav class="nav">
+        <a href="#" class="logo">ТЕАТР</a>
+        <div class="nav-links">
+          <a href="#plays">Спектакли</a>
+          <a href="#about">О театре</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero-section">
+      <h1 class="hero-title">Добро пожаловать</h1>
+      <p class="hero-subtitle">
+        Мир театрального искусства, где каждая постановка — это уникальное 
+        сочетание классики и современности
+      </p>
+    </section>
+
+    <!-- Секция спектаклей -->
+    <section class="plays-section" id="plays">
+      <h2 class="section-title">Спектакли</h2>
+      <p class="section-subtitle">
+        Выберите спектакль, чтобы узнать подробности о постановке, актёрах и персонажах
+      </p>
+      <div class="plays-container" id="playsContainer">
+        <!-- Спектакли загружаются через JS -->
+      </div>
+    </section>
+
+    <!-- Секция о театре -->
+    <section class="about-section" id="about">
+      <h2 class="section-title">О театре</h2>
+      <p class="about-text">
+        Наш театр — это пространство, где оживают классические произведения 
+        и рождаются новые смыслы. Мы бережно храним традиции театрального 
+        мастерства, одновременно экспериментируя с современными формами 
+        сценического искусства. Каждый спектакль — это диалог между 
+        прошлым и настоящим, между автором и зрителем.
+      </p>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <p>&copy; 2026 Театральные Спектакли. Все права защищены.</p>
+    </footer>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

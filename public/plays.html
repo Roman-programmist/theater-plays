@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Все спектакли</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/curtains.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/plays-list.css">
+</head>
+<body>
+  <!-- Красные шторы -->
+  <div class="curtains">
+    <div class="curtain curtain-left">
+      <div class="curtain-fringe"></div>
+    </div>
+    <div class="curtain curtain-right">
+      <div class="curtain-fringe"></div>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="logo">ТЕАТР</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/plays" class="nav-link">Все спектакли</a>
+        <a href="/#about" class="nav-link">О театре</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="plays-list-main">
+    <!-- Герой-секция -->
+    <section class="plays-list-hero">
+      <h1 class="plays-list-title">Все спектакли</h1>
+      <p class="plays-list-subtitle">
+        Выберите спектакль, чтобы узнать подробности о постановке, актёрах и персонажах
+      </p>
+    </section>
+
+    <!-- Список спектаклей -->
+    <section class="plays-list-section">
+      <div class="plays-list-container" id="playsContainer">
+        <!-- Спектакли загружаются через JS -->
+      </div>
+    </section>
+
+    <!-- Навигация -->
+    <section class="plays-list-nav">
+      <div class="nav-buttons">
+        <a href="/" class="nav-back">
+          <span class="nav-arrow">←</span> На главную
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>&copy; 2026 Театральные Спектакли. Все права защищены.</p>
+  </footer>
+
+  <script src="/js/plays-list.js"></script>
+</body>
+</html>

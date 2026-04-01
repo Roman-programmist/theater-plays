@@ -1,0 +1,471 @@
+/* ===== Стили страницы спектакля ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #f8f6f4;
+  --color-white: #ffffff;
+  --color-black: #1a1a1a;
+  --color-gray: #6b6b6b;
+  --color-light-gray: #d4d4d4;
+  --color-red: #c41e3a;
+  --color-red-dark: #8b0000;
+  --color-cream: #faf8f5;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Roboto', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-black);
+  line-height: 1.6;
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 40px;
+  background: rgba(248, 246, 244, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-red);
+  text-decoration: none;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-link,
+.nav-links a {
+  color: var(--color-gray);
+  text-decoration: none;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-links a:hover {
+  color: var(--color-red);
+}
+
+/* ===== Основной контент ===== */
+.play-main {
+  min-height: 100vh;
+  padding-top: 80px;
+  opacity: 1;
+}
+
+/* Загрузка */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 20px;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--color-light-gray);
+  border-top-color: var(--color-red);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading p {
+  color: var(--color-gray);
+  font-size: 14px;
+}
+
+/* ===== Герой-секция ===== */
+.play-hero {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.play-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+}
+
+.play-hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: var(--color-white);
+  padding: 40px;
+  max-width: 900px;
+}
+
+.play-title {
+  font-family: var(--font-heading);
+  font-size: 64px;
+  letter-spacing: 6px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.play-meta {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 8px;
+}
+
+.meta-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+/* ===== Секции ===== */
+.play-section {
+  padding: 100px 40px;
+}
+
+.play-section-gray {
+  background: var(--color-cream);
+}
+
+.play-section-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  text-align: center;
+  color: var(--color-black);
+  position: relative;
+}
+
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--color-red);
+  margin: 20px auto 0;
+}
+
+/* О спектакле */
+.play-description {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--color-black);
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ===== Актёры ===== */
+.actors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.actor-card {
+  background: var(--color-white);
+  padding: 30px;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 15px var(--color-shadow);
+}
+
+.actor-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-red);
+  box-shadow: 0 10px 30px rgba(196, 30, 58, 0.15);
+}
+
+.actor-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid var(--color-red);
+}
+
+.actor-name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  color: var(--color-red);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.actor-role {
+  color: var(--color-gray);
+  font-size: 15px;
+}
+
+/* ===== Персонажи ===== */
+.characters-full-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+.character-full-card {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 5px 20px var(--color-shadow);
+}
+
+.character-full-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  border-color: var(--color-red);
+}
+
+.character-full-photo {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.character-full-photo.video-vertical {
+  height: 250px;
+}
+
+.character-full-info {
+  padding: 30px;
+}
+
+.character-full-name {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  color: var(--color-black);
+}
+
+.character-full-description {
+  color: var(--color-gray);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.character-full-video {
+  margin-top: 15px;
+}
+
+.character-full-video video {
+  width: 100%;
+  border-radius: 3px;
+}
+
+.character-full-video.video-vertical video {
+  max-width: 200px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ===== Навигация ===== */
+.play-navigation {
+  padding: 60px 40px;
+  background: var(--color-white);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.play-navigation .nav-buttons {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-back,
+.nav-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  background: var(--color-bg);
+  color: var(--color-black);
+  text-decoration: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nav-back:hover,
+.nav-all:hover {
+  background: var(--color-red);
+  color: var(--color-white);
+  border-color: var(--color-red);
+}
+
+.nav-arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.nav-back:hover .nav-arrow {
+  transform: translateX(-5px);
+}
+
+.nav-all:hover .nav-arrow {
+  transform: translateX(5px);
+}
+
+/* ===== Подвал ===== */
+.footer {
+  padding: 25px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--color-gray);
+  font-size: 12px;
+  background: var(--color-white);
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .play-hero {
+    height: 50vh;
+    min-height: 350px;
+  }
+  
+  .play-title {
+    font-size: 36px;
+    letter-spacing: 3px;
+  }
+  
+  .play-meta {
+    gap: 30px;
+  }
+  
+  .play-section {
+    padding: 60px 20px;
+  }
+  
+  .section-heading {
+    font-size: 26px;
+  }
+  
+  .play-annotation {
+    font-size: 17px;
+    padding: 20px;
+  }
+  
+  .play-description {
+    font-size: 15px;
+  }
+  
+  .actors-grid,
+  .characters-full-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-buttons {
+    flex-direction: column;
+  }
+  
+  .nav-back,
+  .nav-all {
+    justify-content: center;
+    width: 100%;
+  }
+}

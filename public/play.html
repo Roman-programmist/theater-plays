@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Спектакль</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/curtains.css">
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body>
+  <!-- Красные шторы -->
+  <div class="curtains">
+    <div class="curtain curtain-left">
+      <div class="curtain-fringe"></div>
+    </div>
+    <div class="curtain curtain-right">
+      <div class="curtain-fringe"></div>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="logo">ТЕАТР</a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/plays" class="nav-link">Все спектакли</a>
+        <a href="/#about" class="nav-link">О театре</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="play-main" id="playMain">
+    <!-- Загрузка -->
+    <div class="loading" id="loading">
+      <div class="loading-spinner"></div>
+      <p>Загрузка спектакля...</p>
+    </div>
+
+    <!-- Контент спектакля -->
+    <div class="play-content" id="playContent" style="display: none;">
+      <!-- Герой с обложкой -->
+      <section class="play-hero">
+        <div class="play-hero-bg">
+          <img src="" alt="" id="heroCover" class="hero-cover">
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="play-hero-content">
+          <h1 class="play-title" id="playTitle"></h1>
+          <div class="play-meta">
+            <div class="meta-item">
+              <span class="meta-label">Режиссёр</span>
+              <span class="meta-value" id="playDirector"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- О спектакле -->
+      <section class="play-section">
+        <div class="play-section-content">
+          <h2 class="section-heading">О спектакле</h2>
+          <div class="play-description" id="playDescription"></div>
+        </div>
+      </section>
+
+      <!-- Актёры -->
+      <section class="play-section play-section-gray">
+        <div class="play-section-content">
+          <h2 class="section-heading">В ролях</h2>
+          <div class="actors-grid" id="playActors"></div>
+        </div>
+      </section>
+
+      <!-- Персонажи -->
+      <section class="play-section">
+        <div class="play-section-content">
+          <h2 class="section-heading">Персонажи</h2>
+          <div class="characters-full-grid" id="playCharacters"></div>
+        </div>
+      </section>
+
+      <!-- Навигация -->
+      <section class="play-navigation">
+        <div class="nav-buttons">
+          <a href="/" class="nav-back">
+            <span class="nav-arrow">←</span> На главную
+          </a>
+          <a href="/plays" class="nav-all">
+            Все спектакли <span class="nav-arrow">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>&copy; 2026 Театральные Спектакли. Все права защищены.</p>
+  </footer>
+
+  <script src="/js/play.js"></script>
+</body>
+</html>

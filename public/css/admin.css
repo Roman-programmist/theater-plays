@@ -1,0 +1,655 @@
+/* ===== Базовые стили админ-панели ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #f8f6f4;
+  --color-white: #ffffff;
+  --color-black: #1a1a1a;
+  --color-gray: #6b6b6b;
+  --color-light-gray: #e8e6e4;
+  --color-red: #c41e3a;
+  --color-red-dark: #8b0000;
+  --color-cream: #faf8f5;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Roboto', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-black);
+}
+
+/* ===== Страница входа ===== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-cream) 0%, var(--color-bg) 100%);
+}
+
+.login-box {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 50px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 40px var(--color-shadow);
+}
+
+.login-title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+  color: var(--color-red);
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--color-gray);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.login-form {
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-gray);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  background: var(--color-bg);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-red);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-message {
+  padding: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  display: none;
+}
+
+.form-message.error {
+  display: block;
+  color: var(--color-red);
+  background: rgba(196, 30, 58, 0.1);
+}
+
+.form-message.success {
+  display: block;
+  color: #4caf50;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: var(--color-red-dark);
+}
+
+.back-link {
+  display: block;
+  margin-top: 20px;
+  color: var(--color-gray);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.back-link:hover {
+  color: var(--color-white);
+}
+
+/* ===== Админ-панель (layout) ===== */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Боковая панель */
+.admin-sidebar {
+  width: 250px;
+  background: var(--color-white);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 5px 0 20px var(--color-shadow);
+}
+
+.admin-logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+  color: var(--color-red);
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-nav-link {
+  color: var(--color-gray);
+  text-decoration: none;
+  padding: 12px 15px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link.active {
+  color: var(--color-red);
+  background: var(--color-cream);
+}
+
+/* Основной контент */
+.admin-content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 40px;
+  background: var(--color-bg);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.admin-title {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: var(--color-black);
+}
+
+.header-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-add {
+  padding: 12px 25px;
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  display: inline-block;
+}
+
+.btn-add:hover {
+  background: var(--color-red-dark);
+}
+
+/* Список спектаклей */
+.plays-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.play-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  align-items: center;
+  box-shadow: 0 3px 15px var(--color-shadow);
+  transition: all 0.3s ease;
+}
+
+.play-item:hover {
+  border-color: var(--color-red);
+  box-shadow: 0 5px 25px var(--color-shadow);
+}
+
+.play-item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.play-item-info {
+  flex: 1;
+}
+
+.play-item-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--color-black);
+}
+
+.play-item-meta {
+  color: var(--color-gray);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.play-item-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-edit,
+.btn-delete,
+.btn-manage {
+  padding: 8px 15px;
+  border: none;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  border-radius: 3px;
+}
+
+.btn-edit {
+  background: var(--color-bg);
+  color: var(--color-black);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-edit:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn-delete {
+  background: rgba(196, 30, 58, 0.1);
+  color: var(--color-red);
+  border: 1px solid rgba(196, 30, 58, 0.2);
+}
+
+.btn-delete:hover {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+.btn-manage {
+  background: rgba(76, 175, 80, 0.1);
+  color: #2e7d32;
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.btn-manage:hover {
+  background: #2e7d32;
+  color: var(--color-white);
+}
+
+/* ===== Модальные окна ===== */
+.admin-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 3000;
+  overflow-y: auto;
+  backdrop-filter: blur(5px);
+}
+
+.admin-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-modal-content {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  margin: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.admin-modal-wide {
+  max-width: 700px;
+}
+
+.admin-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: var(--color-black);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-modal-close:hover {
+  color: var(--color-red);
+}
+
+.admin-modal-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin-bottom: 30px;
+  letter-spacing: 3px;
+  color: var(--color-black);
+}
+
+.admin-form .form-group {
+  margin-bottom: 20px;
+}
+
+.file-preview {
+  margin-top: 10px;
+}
+
+.file-preview img {
+  max-width: 200px;
+  max-height: 150px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.btn-cancel {
+  padding: 12px 25px;
+  background: transparent;
+  color: var(--color-gray);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 3px;
+}
+
+.btn-cancel:hover {
+  border-color: var(--color-black);
+  color: var(--color-black);
+}
+
+/* Дополнительные фото */
+.additional-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: var(--color-bg);
+  border-radius: 5px;
+  min-height: 60px;
+}
+
+.btn-add-photo {
+  padding: 10px 20px;
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.3s ease;
+}
+
+.btn-add-photo:hover {
+  background: var(--color-red-dark);
+}
+
+.additional-photo-item {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.additional-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.additional-photo-remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 25px;
+  height: 25px;
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Табы и управление ===== */
+.manage-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 15px;
+}
+
+.manage-tab {
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  color: var(--color-gray);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.manage-tab.active {
+  color: var(--color-red);
+  border-bottom: 2px solid var(--color-red);
+}
+
+.manage-section {
+  display: none;
+}
+
+.manage-section.active {
+  display: block;
+}
+
+.manage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.manage-header h4 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.btn-add-small {
+  padding: 8px 15px;
+  background: var(--color-red);
+  color: var(--color-white);
+  border: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.manage-item {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  align-items: center;
+  box-shadow: 0 3px 15px var(--color-shadow);
+  transition: all 0.3s ease;
+}
+
+.manage-item:hover {
+  border-color: var(--color-red);
+  box-shadow: 0 5px 20px var(--color-shadow);
+}
+
+.manage-item-photo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.manage-item-info {
+  flex: 1;
+}
+
+.manage-item-title {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.manage-item-description {
+  color: var(--color-gray);
+  font-size: 12px;
+}
+
+.manage-item-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  
+  .admin-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .admin-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+  
+  .admin-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .play-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .play-item-actions {
+    flex-wrap: wrap;
+  }
+  
+  .admin-modal-content {
+    margin: 20px;
+    padding: 25px;
+  }
+}

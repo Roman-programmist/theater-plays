@@ -1,0 +1,527 @@
+/* ===== Базовые стили ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #f8f6f4;
+  --color-white: #ffffff;
+  --color-black: #1a1a1a;
+  --color-gray: #6b6b6b;
+  --color-light-gray: #d4d4d4;
+  --color-red: #c41e3a;
+  --color-red-dark: #8b0000;
+  --color-red-light: #e53956;
+  --color-cream: #faf8f5;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Roboto', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-black);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ===== Основной контент ===== */
+.main-content {
+  opacity: 1;
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 40px;
+  background: rgba(248, 246, 244, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-red);
+  text-decoration: none;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--color-gray);
+  text-decoration: none;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--color-red);
+}
+
+/* ===== Герой-секция ===== */
+.hero-section {
+  padding: 180px 40px 100px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--color-cream) 0%, var(--color-bg) 100%);
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 64px;
+  color: var(--color-black);
+  margin-bottom: 20px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--color-gray);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* ===== Секции ===== */
+section {
+  padding: 80px 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-gray);
+  font-size: 16px;
+  margin-bottom: 60px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== Спектакли ===== */
+.plays-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 50px;
+}
+
+.play-card {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  box-shadow: 0 5px 20px var(--color-shadow);
+}
+
+.play-card:hover {
+  border-color: var(--color-red);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(196, 30, 58, 0.15);
+}
+
+.play-card-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.play-card-image {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.play-card:hover .play-card-image {
+  transform: scale(1.05);
+}
+
+.play-card-info {
+  padding: 30px;
+}
+
+.play-card-title {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+  color: var(--color-black);
+}
+
+.play-card-annotation {
+  color: var(--color-gray);
+  font-size: 14px;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.play-card-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--color-gray);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.play-card-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.play-card-meta strong {
+  color: var(--color-red);
+}
+
+/* ===== Модальное окно ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 2000;
+  overflow-y: auto;
+  backdrop-filter: blur(5px);
+}
+
+.modal.active {
+  display: block;
+}
+
+.modal-content {
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--color-white);
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 36px;
+  background: none;
+  border: none;
+  color: var(--color-black);
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  color: var(--color-red);
+}
+
+.modal-header {
+  position: relative;
+}
+
+.modal-cover {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+}
+
+.modal-title-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.modal-title {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  letter-spacing: 4px;
+  color: var(--color-white);
+}
+
+.modal-body {
+  padding: 50px;
+}
+
+.modal-section {
+  margin-bottom: 50px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.modal-section h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  margin-bottom: 25px;
+  letter-spacing: 3px;
+  color: var(--color-red);
+  text-transform: uppercase;
+}
+
+.modal-description {
+  color: var(--color-black);
+  line-height: 1.9;
+  font-size: 18px;
+  text-align: left;
+}
+
+/* Создатели */
+.creators {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.creator-item {
+  background: var(--color-cream);
+  padding: 20px;
+  border-radius: 3px;
+}
+
+.creator-label {
+  display: block;
+  color: var(--color-gray);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.creator-value {
+  color: var(--color-black);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Актёры */
+.actors-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actor-tag {
+  background: var(--color-cream);
+  padding: 12px 22px;
+  border-radius: 3px;
+  font-size: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.actor-tag:hover {
+  border-color: var(--color-red);
+  background: rgba(196, 30, 58, 0.05);
+}
+
+.actor-tag strong {
+  color: var(--color-red);
+  font-weight: 600;
+}
+
+/* Персонажи */
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 35px;
+}
+
+.character-card {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 3px 15px var(--color-shadow);
+}
+
+.character-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-color: var(--color-red);
+}
+
+.character-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.character-info {
+  padding: 25px;
+}
+
+.character-name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+  color: var(--color-black);
+}
+
+.character-description {
+  color: var(--color-gray);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.character-video {
+  margin-top: 15px;
+}
+
+.character-video iframe {
+  width: 100%;
+  height: 170px;
+  border: none;
+  border-radius: 3px;
+}
+
+/* ===== О театре ===== */
+.about-section {
+  text-align: center;
+  background: var(--color-cream);
+  padding: 100px 40px;
+}
+
+.about-text {
+  max-width: 750px;
+  margin: 0 auto;
+  color: var(--color-gray);
+  line-height: 2.1;
+  font-size: 18px;
+}
+
+/* ===== Подвал ===== */
+.footer {
+  padding: 25px 40px;
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--color-gray);
+  font-size: 12px;
+  background: var(--color-white);
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-links {
+    gap: 15px;
+  }
+  
+  .nav-links a {
+    font-size: 11px;
+  }
+  
+  .hero-section {
+    padding: 140px 20px 60px;
+  }
+  
+  .hero-title {
+    font-size: 36px;
+    letter-spacing: 4px;
+  }
+  
+  section {
+    padding: 50px 20px;
+  }
+  
+  .section-title {
+    font-size: 28px;
+    letter-spacing: 4px;
+  }
+  
+  .plays-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .modal-content {
+    margin: 20px;
+  }
+  
+  .modal-cover {
+    height: 280px;
+  }
+  
+  .modal-title-wrapper {
+    padding: 25px;
+  }
+  
+  .modal-title {
+    font-size: 26px;
+  }
+  
+  .modal-body {
+    padding: 25px;
+  }
+  
+  .characters-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .curtain-fringe {
+    height: 30px;
+  }
+}

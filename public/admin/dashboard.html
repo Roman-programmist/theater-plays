@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Боковая панель -->
+    <aside class="admin-sidebar">
+      <h1 class="admin-logo">ТЕАТР</h1>
+      <nav class="admin-nav">
+        <a href="#" class="admin-nav-link active" data-section="plays">Спектакли</a>
+        <a href="/" class="admin-nav-link" target="_blank">На сайт</a>
+        <a href="/plays" class="admin-nav-link" target="_blank">Все спектакли</a>
+        <a href="#" class="admin-nav-link" id="logoutBtn">Выход</a>
+      </nav>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="admin-content">
+      <header class="admin-header">
+        <h2 class="admin-title">Управление спектаклями</h2>
+        <div class="header-buttons">
+          <a href="/admin/play/new" class="btn-add" id="addPlayBtn">+ Добавить спектакль</a>
+        </div>
+      </header>
+
+      <!-- Список спектаклей -->
+      <div class="admin-section" id="playsSection">
+        <div class="plays-list" id="playsList">
+          <!-- Спектакли загружаются через JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Модальное окно спектакля -->
+  <div class="admin-modal" id="playModal">
+    <div class="admin-modal-content">
+      <button class="admin-modal-close" id="playModalClose">&times;</button>
+      <h3 class="admin-modal-title" id="playModalTitle">Добавить спектакль</h3>
+      
+      <form id="playForm" class="admin-form">
+        <input type="hidden" id="playId">
+        
+        <div class="form-group">
+          <label for="playTitle">Название *</label>
+          <input type="text" id="playTitle" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="playAnnotation">Краткая аннотация *</label>
+          <textarea id="playAnnotation" rows="3" required placeholder="2-3 предложения о спектакле"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="playDescription">Полное описание</label>
+          <textarea id="playDescription" rows="5" placeholder="Подробная информация о спектакле"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="playDirector">Режиссёр</label>
+          <input type="text" id="playDirector" placeholder="ФИО режиссёра">
+        </div>
+
+        <div class="form-group">
+          <label for="playCover">Обложка *</label>
+          <input type="file" id="playCover" accept="image/*" required>
+          <div class="file-preview" id="playCoverPreview"></div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Сохранить</button>
+          <button type="button" class="btn-cancel" id="playFormCancel">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно управления актёрами/персонажами -->
+  <div class="admin-modal" id="manageModal">
+    <div class="admin-modal-content admin-modal-wide">
+      <button class="admin-modal-close" id="manageModalClose">&times;</button>
+      <h3 class="admin-modal-title" id="manageModalTitle">Управление</h3>
+      
+      <div class="manage-tabs">
+        <button class="manage-tab active" data-tab="actors">Актёры</button>
+        <button class="manage-tab" data-tab="characters">Персонажи</button>
+      </div>
+      
+      <!-- Актёры -->
+      <div class="manage-section active" id="actorsSection">
+        <div class="manage-header">
+          <h4>Актёры</h4>
+          <button class="btn-add-small" id="addActorBtn">+ Добавить</button>
+        </div>
+        <div class="manage-list" id="actorsList"></div>
+      </div>
+      
+      <!-- Персонажи -->
+      <div class="manage-section" id="charactersSection">
+        <div class="manage-header">
+          <h4>Персонажи</h4>
+          <button class="btn-add-small" id="addCharacterBtn">+ Добавить</button>
+        </div>
+        <div class="manage-list" id="charactersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно актёра -->
+  <div class="admin-modal" id="actorModal">
+    <div class="admin-modal-content">
+      <button class="admin-modal-close" id="actorModalClose">&times;</button>
+      <h3 class="admin-modal-title" id="actorModalTitle">Добавить актёра</h3>
+      
+      <form id="actorForm" class="admin-form">
+        <input type="hidden" id="actorPlayId">
+        <input type="hidden" id="actorId">
+
+        <div class="form-group">
+          <label for="actorFullName">ФИО *</label>
+          <input type="text" id="actorFullName" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Сохранить</button>
+          <button type="button" class="btn-cancel" id="actorFormCancel">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно персонажа -->
+  <div class="admin-modal" id="characterModal">
+    <div class="admin-modal-content">
+      <button class="admin-modal-close" id="characterModalClose">&times;</button>
+      <h3 class="admin-modal-title" id="characterModalTitle">Добавить персонажа</h3>
+      
+      <form id="characterForm" class="admin-form">
+        <input type="hidden" id="characterPlayId">
+        <input type="hidden" id="characterId">
+        
+        <div class="form-group">
+          <label for="characterName">Имя *</label>
+          <input type="text" id="characterName" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="characterDescription">Описание</label>
+          <textarea id="characterDescription" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="characterPhoto">Основное фото</label>
+          <input type="file" id="characterPhoto" accept="image/*">
+          <div class="file-preview" id="characterPhotoPreview"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Дополнительные фото</label>
+          <div class="additional-photos" id="additionalPhotos">
+            <button type="button" class="btn-add-photo" id="addPhotoBtn">+ Добавить фото</button>
+          </div>
+          <input type="file" id="characterAdditionalPhotoFile" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="form-group">
+          <label for="characterVideo">Видео</label>
+          <input type="file" id="characterVideo" accept="video/*">
+          <div class="file-preview" id="characterVideoPreview"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Сохранить</button>
+          <button type="button" class="btn-cancel" id="characterFormCancel">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

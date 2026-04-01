@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добавить спектакль</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/play-editor.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+</head>
+<body>
+  <!-- Модальное окно кропа -->
+  <div class="admin-modal" id="cropModal">
+    <div class="admin-modal-content admin-modal-wide crop-modal-content">
+      <button class="admin-modal-close" id="cropModalClose">&times;</button>
+      <h3 class="admin-modal-title">Выберите область фото</h3>
+      <p class="crop-hint">Перемещайте и масштабируйте изображение. Обрезка будет круглой.</p>
+      <div class="crop-container">
+        <div class="crop-wrapper">
+          <img id="cropImage" src="" alt="Crop">
+        </div>
+      </div>
+      <div class="crop-actions">
+        <button class="btn-cancel" id="cropCancel">Отмена</button>
+        <button class="btn-submit" id="cropConfirm">
+          <span class="btn-icon">✓</span> Обрезать и сохранить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <!-- Боковая панель -->
+    <aside class="admin-sidebar">
+      <h1 class="admin-logo">ТЕАТР</h1>
+      <nav class="admin-nav">
+        <a href="/admin" class="admin-nav-link">← Назад</a>
+        <a href="/" class="admin-nav-link" target="_blank">На сайт</a>
+        <a href="#" class="admin-nav-link" id="logoutBtn">Выход</a>
+      </nav>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="admin-content admin-content-full">
+      <header class="admin-header">
+        <h2 class="admin-title">Создание спектакля</h2>
+        <div class="header-actions">
+          <button class="btn-save" id="savePlayBtn">💾 Сохранить</button>
+        </div>
+      </header>
+
+      <!-- Макет страницы спектакля -->
+      <div class="play-mockup" id="playMockup">
+        <!-- Поле названия -->
+        <section class="mockup-title-section">
+          <div class="mockup-title-field">
+            <label>Название спектакля</label>
+            <div class="mockup-title-input">
+              <input type="text" id="mockupTitleInput" placeholder="Введите название спектакля">
+              <button type="button" class="btn-save-title" id="saveTitleBtn">✓</button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Поле режиссёра над обложкой -->
+        <section class="mockup-director-section">
+          <div class="mockup-director-field dropzone" data-field="cover_image">
+            <label>Режиссёр</label>
+            <div class="mockup-director-input">
+              <input type="text" id="mockupDirectorInput" placeholder="Введите имя режиссёра">
+              <button type="button" class="btn-save-director" id="saveDirectorBtn">✓</button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Герой с обложкой -->
+        <section class="mockup-hero dropzone" data-field="cover_image">
+          <div class="mockup-hero-bg">
+            <img src="/uploads/placeholder.jpg" alt="Обложка" class="mockup-cover" id="mockupCover">
+            <div class="mockup-overlay"></div>
+          </div>
+          <div class="mockup-hero-content">
+            <h1 class="mockup-title" id="mockupTitle">Название спектакля</h1>
+            <div class="mockup-meta">
+              <div class="mockup-meta-item">
+                <span class="mockup-meta-label">Режиссёр</span>
+                <span class="mockup-meta-value" id="mockupDirectorDisplay">Нажмите чтобы добавить</span>
+              </div>
+            </div>
+          </div>
+          <div class="dropzone-hint">
+            <span class="dropzone-icon">📷</span>
+            <span>Нажмите или перетащите изображение обложки</span>
+          </div>
+        </section>
+
+        <!-- О спектакле -->
+        <section class="mockup-section">
+          <div class="mockup-section-content">
+            <h2 class="mockup-heading">О спектакле</h2>
+            <div class="mockup-annotation editable" data-field="annotation" contenteditable="true">
+              Краткая аннотация — нажмите чтобы редактировать
+            </div>
+            <div class="mockup-description editable" data-field="description" contenteditable="true">
+              Полное описание спектакля — нажмите чтобы редактировать
+            </div>
+          </div>
+        </section>
+
+        <!-- Актёры -->
+        <section class="mockup-section mockup-section-gray">
+          <div class="mockup-section-content">
+            <h2 class="mockup-heading">В ролях</h2>
+            <div class="mockup-actors-grid" id="mockupActors">
+              <div class="mockup-add-card dropzone" data-field="actor">
+                <span class="mockup-add-icon">+</span>
+                <span>Добавить актёра</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Персонажи -->
+        <section class="mockup-section">
+          <div class="mockup-section-content">
+            <h2 class="mockup-heading">Персонажи</h2>
+            <div class="mockup-characters-grid" id="mockupCharacters">
+              <div class="mockup-add-card dropzone" data-field="character">
+                <span class="mockup-add-icon">+</span>
+                <span>Добавить персонажа</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Скрытые input для файлов -->
+  <input type="file" id="coverInput" accept="image/*" style="display: none;">
+  <input type="file" id="actorPhotoInput" accept="image/*" style="display: none;">
+  <input type="file" id="characterPhotoInput" accept="image/*" style="display: none;">
+  <input type="file" id="characterVideoInput" accept="video/*" style="display: none;">
+
+  <!-- Модальное окно актёра -->
+  <div class="admin-modal" id="actorModal">
+    <div class="admin-modal-content">
+      <button class="admin-modal-close" id="actorModalClose">&times;</button>
+      <h3 class="admin-modal-title">Добавить актёра</h3>
+      <form id="actorForm" class="admin-form">
+        <input type="hidden" id="actorId">
+        <div class="form-group">
+          <label>ФИО *</label>
+          <input type="text" id="actorFullName" required>
+        </div>
+        <div class="form-group">
+          <label>Фото</label>
+          <div class="dropzone-small" id="actorPhotoDropzone">
+            <span>Нажмите или перетащите фото</span>
+          </div>
+          <input type="file" id="actorPhotoFile" accept="image/*" style="display: none;">
+          <div class="file-preview" id="actorPhotoPreview"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Сохранить</button>
+          <button type="button" class="btn-cancel" id="actorFormCancel">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно персонажа -->
+  <div class="admin-modal" id="characterModal">
+    <div class="admin-modal-content">
+      <button class="admin-modal-close" id="characterModalClose">&times;</button>
+      <h3 class="admin-modal-title">Добавить персонажа</h3>
+      <form id="characterForm" class="admin-form">
+        <input type="hidden" id="characterId">
+        <div class="form-group">
+          <label>Имя *</label>
+          <input type="text" id="characterName" required>
+        </div>
+        <div class="form-group">
+          <label>Описание</label>
+          <textarea id="characterDescription" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Фото</label>
+          <div class="dropzone-small" id="characterPhotoDropzone">
+            <span>Нажмите или перетащите фото</span>
+          </div>
+          <input type="file" id="characterPhotoFile" accept="image/*" style="display: none;">
+          <div class="file-preview" id="characterPhotoPreview"></div>
+        </div>
+        <div class="form-group">
+          <label>Видео</label>
+          <div class="dropzone-small" id="characterVideoDropzone">
+            <span>Нажмите или перетащите видео</span>
+          </div>
+          <input type="file" id="characterVideoFile" accept="video/*" style="display: none;">
+          <div class="file-preview" id="characterVideoPreview"></div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Сохранить</button>
+          <button type="button" class="btn-cancel" id="characterFormCancel">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cropper.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="/admin/play-editor.js"></script>
+</body>
+</html>
